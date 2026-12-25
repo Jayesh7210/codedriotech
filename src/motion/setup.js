@@ -19,15 +19,37 @@ function hero() {
     const stage = document.querySelector('[data-hero]')
     if (!stage) return
     const bar = stage.querySelector('.stage__bar')
+    const items = stage.querySelectorAll('.paths li')
     const reduced = prefersReducedMotion()
     let W = 0, H = 0, hw = 0, rest = 0.64, p = 0
+    let itemWidths = []
+    let topPx = 0
+    let lhPx = 0
+    let gapPx = 0
+    let targetRowY = 0
+
     const measure = () => {
       W = stage.clientWidth
       H = stage.clientHeight
       hw = halfRun(bar)
       rest = parseFloat(getComputedStyle(stage).getPropertyValue('--rest')) || 0.64
+
+      const isMobile = W < 768
+      topPx = isMobile ? H * 0.63 : H * 0.30
+      lhPx = isMobile ? H * 0.04 : H * 0.066
+      gapPx = isMobile ? W * 0.03 : W * 0.035
+      targetRowY = isMobile ? H * 0.50 : H * 0.48
+
+      itemWidths = Array.from(items).map((el) => {
+        const link = el.querySelector('.path')
+        return link ? link.offsetWidth : el.offsetWidth
+      })
     }
     measure()
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => { measure(); place() })
+    }
+
     const place = (t = 0) => {
       // Hold still until the loader has handed over, so its edge lines up with this bar.
       const live = !reduced && document.documentElement.classList.contains('is-loaded')
@@ -35,7 +57,73 @@ function hero() {
       const start = rest * W + lean
       const end = -(H / 2) * COT - hw * 2 // past the left edge: the whole frame is system
       const k = gsap.parseEase('power2.inOut')(p)
-      stage.style.setProperty('--cx', `${start + (end - start) * k}px`)
+      const cx = start + (end - start) * k
+      stage.style.setProperty('--cx', `${cx}px`)
+
+      if (!reduced && items.length > 0) {
+        const N = items.length
+        const gutter = Math.max(28, W * 0.04)
+        const availableW = W - 2 * gutter
+        const baseWordGap = Math.max(18, W * 0.022)
+
+        // Raw unscaled total width of all items
+        const rawTotalWidth = itemWidths.reduce((a, b) => a + b, 0) + (N - 1) * baseWordGap
+
+        // Responsive scale so all 6 items fit comfortably within the viewport without overflowing
+        const targetScale = Math.min(1, (availableW * 0.94) / Math.max(1, rawTotalWidth))
+        const scaledWordGap = baseWordGap * targetScale
+        const scaledWidths = itemWidths.map((w) => w * targetScale)
+        const scaledTotalWidth = scaledWidths.reduce((a, b) => a + b, 0) + (N - 1) * scaledWordGap
+
+        // Center the horizontal line within the viewport bounds
+        const targetStartX = (W - scaledTotalWidth) / 2
+
+        // Target X coordinate for each item in the horizontal line:
+        const targetPositionsX = new Array(N)
+        let accX = targetStartX
+        for (let i = 0; i < N; i++) {
+          targetPositionsX[i] = accX
+          accX += scaledWidths[i] + scaledWordGap
+        }
+
+        // Calculate initial diagonal positions for all items at current cx:
+        const initialPositions = []
+        for (let i = 0; i < N; i++) {
+          const diagEdge = Math.max(cx, rest * W) + (H * 0.5 - topPx - (i + 0.5) * lhPx) * COT + hw
+          initialPositions.push({
+            x: diagEdge + gapPx,
+            y: 0,
+          })
+        }
+
+        // Stagger from the LAST word (i = N-1, /Security) to the FIRST word (i = 0, /AI_Agents)
+        const staggerDelay = 0.07
+        const itemDuration = 0.32
+
+        items.forEach((item, i) => {
+          const reverseIndex = (N - 1) - i // 0 for /Security, 1 for /Data_Solutions, ..., 5 for /AI_Agents
+
+          const startP = reverseIndex * staggerDelay
+          const rawP = gsap.utils.clamp(0, 1, (p - startP) / itemDuration)
+          const itemProgress = gsap.parseEase('power2.inOut')(rawP)
+
+          const initialX = initialPositions[i].x
+          const initialY = 0
+
+          // Target in horizontal line:
+          // Vertical baseline is targetRowY for all items
+          const targetY = targetRowY - (topPx + i * lhPx)
+          const targetX = targetPositionsX[i]
+
+          const curX = initialX + (targetX - initialX) * itemProgress
+          const curY = initialY + (targetY - initialY) * itemProgress
+          const curScale = 1 + (targetScale - 1) * itemProgress
+
+          item.style.setProperty('--tx', `${curX.toFixed(2)}px`)
+          item.style.setProperty('--ty', `${curY.toFixed(2)}px`)
+          item.style.setProperty('--sc', `${curScale.toFixed(3)}`)
+        })
+      }
     }
     place()
     if (reduced) return () => stage.style.removeProperty('--cx')
@@ -61,6 +149,11 @@ function hero() {
       st.kill()
       removeEventListener('pointermove', onMove)
       removeEventListener('resize', measure)
+      items.forEach((item) => {
+        item.style.removeProperty('--tx')
+        item.style.removeProperty('--ty')
+        item.style.removeProperty('--sc')
+      })
     }
   })
 }

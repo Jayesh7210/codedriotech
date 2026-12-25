@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { nav, site } from '../data/site'
 
-export const segment = (path) => (path === '/' ? 'home' : path.slice(1))
+const segment = (path) => (path === '/' ? 'home' : path.slice(1))
 
 /** The bar from the CodeDrio mark. Decorative everywhere it appears. */
 export const Bar = ({ className = '' }) => <span className={`bar ${className}`} aria-hidden="true" />
@@ -73,36 +73,44 @@ function Header({ path }) {
 
   return (
     <>
-      <img className="hdr-mark" src="/img/mark.webp" alt="" width="160" height="158" />
       <header className="hdr">
-        <a className="hdr__home" href="/" data-tone-probe>
-          <span className="sr-only">CodeDrio Technologies, </span>
-          <span className="hdr__path">
-            codedrio<span className="hdr__slash">/</span><span className="hdr__seg">{segment(path)}</span>
-          </span>
-        </a>
-        <nav className="hdr__nav" aria-label="Main">
-          <ul>
-            {nav.map((n) => (
-              <li key={n.path}>
-                <a className="nav-link" data-tone-probe href={n.path} aria-current={path === n.path ? 'page' : undefined}>
-                  <span className="nav-link__mark" aria-hidden="true" />
-                  <span className="nav-link__label">{n.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <button
-          ref={btn}
-          className="hdr__menu"
-          data-tone-probe
-          aria-expanded={open}
-          aria-controls="menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
+        <div className="hdr__inner">
+          <a className="hdr__home" href="/" data-tone-probe>
+            <img className="hdr-mark" src="/img/mark.webp" alt="" width="32" height="32" />
+            <span className="sr-only">CodeDrio Technologies, </span>
+            <span className="hdr__path">
+              codedrio<span className="hdr__slash">/</span><span className="hdr__seg">{segment(path)}</span>
+            </span>
+          </a>
+          <nav className="hdr__nav" aria-label="Main">
+            <ul>
+              {nav.map((n) => (
+                <li key={n.path}>
+                  <a className="nav-link" data-tone-probe href={n.path} aria-current={path === n.path ? 'page' : undefined}>
+                    <span className="nav-link__mark" aria-hidden="true" />
+                    <span className="nav-link__label">{n.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="hdr__actions">
+            <a href="/contact" className="hdr__cta" data-tone-probe>
+              <span>Start a project</span>
+              <Arrow />
+            </a>
+            <button
+              ref={btn}
+              className="hdr__menu"
+              data-tone-probe
+              aria-expanded={open}
+              aria-controls="menu"
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? 'Close' : 'Menu'}
+            </button>
+          </div>
+        </div>
       </header>
       <nav id="menu" ref={menu} className="menu" data-tone="ink" data-open={open || undefined} aria-label="Menu" inert={!open || undefined}>
         <ul>
