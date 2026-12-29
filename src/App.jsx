@@ -1,80 +1,55 @@
-// History router + engine adapter. Internal <a> clicks play the leave cut, swap the page,
-// then enter() re-inits motion. Back/forward re-inits without the curtain.
+// Small history router. Same-page links (including #hashes) are left to the browser.
 import { useEffect, useRef, useState } from 'react'
-import { boot, cleanup, enter, leave, onPage, scrollToTarget } from './engine'
-import { setupMotion } from './motion/setup'
-import { pages } from './data/site'
-import Layout from './components/Layout'
-import Home from './pages/Home'
-import Services from './pages/Services'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import NotFound from './pages/NotFound'
-
-const routes = { '/': Home, '/services': Services, '/about': About, '/contact': Contact }
-export const routePaths = Object.keys(routes)
-export const normalize = (p) => p.replace(/\/+$/, '') || '/'
-export const known = (p) => p in routes
-
-/** Component-level page code: runs when the page is ready, reverted on leave. */
-export function usePage(fn) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => onPage(fn), [])
-}
+import { flushSync } from 'react-dom'
+import { normalize, resolve } from './routes'
+import { Footer, Header } from './components/Layout'
 
 export default function App({ url }) {
   const [path, setPath] = useState(() => normalize(url ?? location.pathname))
-  const mode = useRef('idle')
   const first = useRef(true)
 
-  useEffect(() => { boot(setupMotion) }, [])
-
   useEffect(() => {
-    const onClick = async (e) => {
+    const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const a = e.target.closest('a')
+      const a = e.target.closest('a[href]')
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
-      const next = new URL(a.href, location.href)
+      const next = new URL(a.href)
       if (next.origin !== location.origin) return
-      if (normalize(next.pathname) === normalize(location.pathname)) {
-        if (next.hash) { e.preventDefault(); scrollToTarget(next.hash) }
-        return
-      }
+      const samePage = normalize(next.pathname) === normalize(location.pathname)
+      if (samePage && next.hash) return
       e.preventDefault()
-      if (mode.current !== 'idle') return
-      mode.current = 'push'
-      await leave(normalize(next.pathname))
-      cleanup()
-      history.pushState(null, '', next.pathname + next.search + next.hash)
-      setPath(normalize(next.pathname))
+      if (!samePage || next.search !== location.search) history.pushState(null, '', next.pathname + next.search + next.hash)
+      flushSync(() => setPath(normalize(next.pathname)))
+      const target = next.hash && document.getElementById(decodeURIComponent(next.hash.slice(1)))
+      if (target) target.scrollIntoView()
+      else scrollTo(0, 0)
     }
-    const onPop = () => { mode.current = 'pop'; cleanup(); setPath(normalize(location.pathname)) }
-    document.addEventListener('click', onClick, true)
+    // Render synchronously so the browser can restore the scroll position on the right page.
+    const onPop = () => flushSync(() => setPath(normalize(location.pathname)))
+    document.addEventListener('click', onClick)
     addEventListener('popstate', onPop)
     return () => {
-      document.removeEventListener('click', onClick, true)
+      document.removeEventListener('click', onClick)
       removeEventListener('popstate', onPop)
     }
   }, [])
 
+  const { Page, props, title, description } = resolve(path)
+
   useEffect(() => {
     if (first.current) { first.current = false; return }
-    const pop = mode.current === 'pop'
-    mode.current = 'idle'
-    const meta = pages[path] || pages['/404']
-    document.title = meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', new URL(path, location.origin).href)
-    enter({ transition: !pop, scrollTop: !pop }).then(() => {
-      document.getElementById('main')?.focus({ preventScroll: true }) // announce the new page
-      if (location.hash) scrollToTarget(location.hash)
-    })
-  }, [path])
+    document.getElementById('main')?.focus({ preventScroll: true }) // announces the new page
+  }, [path, title, description])
 
-  const Page = routes[path] || NotFound
   return (
-    <Layout path={known(path) ? path : '/404'}>
-      <Page key={path} />
-    </Layout>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header path={path} />
+      <main id="main" tabIndex={-1}><Page key={path} {...props} /></main>
+      <Footer />
+    </>
   )
 }

@@ -5,14 +5,16 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
-const { render, routePaths, pages, site } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
+const { render, routes, notFound, site } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
+const routePaths = Object.keys(routes)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function head(route) {
-  const meta = pages[route]
+  const meta = routes[route] ?? notFound
   const url = new URL(route === '/404' ? '/' : route, site.url).href
-  const ld = {
+  const service = meta.props?.service
+  const org = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: site.name,
@@ -21,6 +23,9 @@ function head(route) {
     logo: new URL('/apple-touch-icon.png', site.url).href,
     description: site.description,
   }
+  const ld = service
+    ? { '@context': 'https://schema.org', '@type': 'Service', name: service.name, description: service.lede, url, provider: { '@type': 'Organization', name: site.name, url: site.url } }
+    : route === '/' ? org : null
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -37,12 +42,12 @@ function head(route) {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${new URL('/og.png', site.url).href}" />`,
-    route === '/' ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : '',
+    ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : '',
   ].filter(Boolean).join('\n  ')
 }
 
 for (const route of [...routePaths, '/404']) {
-  const html = template.replace('<!--app-head-->', head(route)).replace('<!--app-html-->', render(route))
+  const html = template.replace('<!--app-head-->', () => head(route)).replace('<!--app-html-->', () => render(route))
   const file = route === '/' ? 'index.html' : route === '/404' ? '404.html' : `${route.slice(1)}/index.html`
   fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   fs.writeFileSync(path.join(dist, file), html)

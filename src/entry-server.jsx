@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
-import App, { routePaths } from './App.jsx'
-import { pages, site } from './data/site'
+import App from './App.jsx'
 
-export { routePaths, pages, site }
+export { routes, notFound } from './routes'
+export { site } from './data/site'
 export const render = (url) => renderToString(<App url={url} />)
