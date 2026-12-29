@@ -9,7 +9,7 @@ export default function Process() {
     <>
       <PageHead title="How we work" lede="Five steps, with something in your hands at the end of each one. You always know what comes next." />
       <section className="band band--first" aria-label="Project steps">
-        <Backdrop set="d" flip />
+        <Backdrop shape="crest" flip />
         <div className="wrap">
           <ol className="road">
             {process.map((p, i) => (

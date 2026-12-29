@@ -1,7 +1,7 @@
 import { products } from '../data/site'
 import { Arrow, Btn, PageHead } from '../components/Layout'
 import { Backdrop } from '../components/Backdrop'
-import { Brief, Tilt } from '../components/Interactive'
+import { Brief } from '../components/Interactive'
 
 export default function Products() {
   return (
@@ -9,7 +9,7 @@ export default function Products() {
       <PageHead title="Products" lede="Alongside client work, we build and run software of our own." />
       {products.map((p) => (
         <section key={p.name} className="band">
-          <Backdrop set="a" />
+          <Backdrop shape="rise" />
           <div className="wrap product">
             <div>
               <h2>{p.name}</h2>
@@ -20,7 +20,7 @@ export default function Products() {
                 <Btn href="/contact" tone="line">Ask for a demo</Btn>
               </div>
             </div>
-            {p.image && <Tilt><img src={p.image} alt={`Screenshot of ${p.name}`} width="1200" height="800" loading="lazy" /></Tilt>}
+            {p.image && <img src={p.image} alt={`Screenshot of ${p.name}`} width="1200" height="800" loading="lazy" />}
             <ul className="ticks">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
         </section>

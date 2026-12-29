@@ -8,7 +8,7 @@ export default function Services() {
     <>
       <PageHead title="Services" lede="Eight services, one team. Start with the one you need today and add others when the work calls for them." />
       <section className="band band--first" aria-label="All services">
-        <Backdrop set="c" flip /><div className="wrap"><ServiceGrid /></div></section>
+        <Backdrop shape="crest" flip /><div className="wrap"><ServiceGrid /></div></section>
       <Brief />
     </>
   )

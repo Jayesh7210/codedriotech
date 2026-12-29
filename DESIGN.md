@@ -2,28 +2,35 @@
 
 - **Job:** tell a business owner within seconds that this company builds software, then start a conversation by email.
 - **Look:** flowing, not boxy. Sections meet on curves, controls are round, lists have no frames. White and royal blue,
-  with the cyan and violet of the logo in pictures and gradients.
-- **Pictures:** original 3D renders in the logo's colours: a ribbon for the hero (21 views in `public/img/hero`) and one
-  object per service (`public/img/services/<slug>.webp`, 860 x 780, transparent).
-- **Background:** `Backdrop.jsx` draws a ribbon of fine lines behind every section and places small 3D pieces at the
-  edges. It runs only while the section is on screen and stands still under reduced motion.
-- **Header:** a floating glass pill. It turns to dark glass with white text over `.band--navy`, `.brief` and `.ftr`, and
+  with tangerine as the one accent. Gradients stay inside one colour: blue running into orange turns brown.
+- **Pictures:** original 3D renders, one object per service (`public/img/services/<slug>.webp`, 860 x 780, transparent). Each part of an
+  object is all blue, all orange or white. The logo mark follows the same rule: blue C and slash, orange D.
+- **Hero** (`src/components/Sketch.jsx`): a pencil sketch of an app turns into the finished app along a moving line. The
+  line sweeps by itself in a 9 second round and can be dragged; the mouse only tilts the picture. It holds still, half and half, under reduced motion.
+- **Motion:** only the home page hero and the lighthouse move. Everywhere else nothing animates: states change at once.
+  Both share one clock (`src/components/frames.js`): 60 frames a second at most, 30 for drifting pieces, waves and the idle beam, none off screen.
+- **Problems** (`src/components/Problems.jsx`, home page): four problems, all readable at once. Each picture shows today in
+  pencil with the finished software over it, in the same style as the hero. Nothing to press and nothing moves.
+- **Background:** `Backdrop.jsx` puts still, layered folds of colour behind every section (`shape`: rise, dip or crest).
+  The hero has small 3D pieces (`Floats`) instead, and the lighthouse has only its own light.
+- **Header:** a floating glass pill. A sheen, a blue to orange tint, a bright rim and a clear shadow make the glass easy to see. It turns to dark glass with white text over `.band--navy`, `.brief` and `.ftr`, and
   goes nearly solid for visitors who ask for reduced transparency.
-- **Lighthouse** (`src/components/Lighthouse.jsx`, home page): the beam sweeps, follows the mouse and lights the names in
-  `technologies`. It holds still for visitors who ask for reduced motion. The questions list now lives on `/process` only.
-- **Interaction:** the ribbon follows the pointer and can be dragged; service names change the picture; problems get an
-  answer; the system diagram sends an update to every part; the process is a path to move along; the project sentence
+- **Lighthouse** (`src/components/Lighthouse.jsx`, home page): the beam crosses by itself and lights the names in
+  `technologies` one by one. They stay lit for 3 seconds, fade together, and the beam crosses back. Under reduced motion
+  it holds still with every name lit. The questions list now lives on `/process` only.
+- **Interaction:** all services show with their pictures, and pointing at one shows it large; the system picture (`Network.jsx`) marks where a change starts and ticks every other part; the process (`Journey.jsx`) is a path to move along with a picture of what the client receives; the project sentence
   fills in the contact form; Drio answers when pressed. All in `src/components/Interactive.jsx`. Everything works by
-  keyboard, and motion stops under reduced motion.
+  keyboard.
 
 ## Colours
 
 | Token | Value | Use |
 |---|---|---|
-| `--base` | `#EBF3FF` | page ground, with white, blue and violet washes on top |
-| `--navy` | `#0B1B33` | text, footer, system section |
-| `--blue` | `#1D4ED8` | buttons, links, hero field, closing band |
-| `--cyan`, `--violet` | `#19C3FF`, `#7A34F5` | logo accents in gradients and active states; never text on white |
+| `--base` | `#F3F5FC` | page ground, with white, blue and peach washes on top |
+| `--navy` | `#101735` | text, footer, system section, and anything written on orange |
+| `--blue` | `#2340C8` | buttons, links, key words, closing band |
+| `--sky` | `#5B7BEA` | the lighter blue in gradients and marks |
+| `--orange` | `#FF8A1F` | the accent: marks where you are (menu dot, current step, where a change starts) and one part of each picture; never text on a light ground |
 
 ## Type and layout
 

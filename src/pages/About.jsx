@@ -12,7 +12,7 @@ export default function About() {
         picture={<Drio />}
       />
       <section className="band" aria-labelledby="who-h">
-        <Backdrop set="a" flip />
+        <Backdrop shape="rise" flip />
         <div className="wrap split">
           <h2 id="who-h">We know what happens after launch</h2>
           <div className="prose">
@@ -28,7 +28,7 @@ export default function About() {
         </div>
       </section>
       <section className="band band--soft curve" aria-labelledby="pr-h">
-        <Backdrop set="b" />
+        <Backdrop shape="dip" />
         <div className="wrap">
           <h2 id="pr-h">What you can expect from us</h2>
           <ul className="rules">{principles.map((p) => <li key={p.name}><h3>{p.name}</h3><p>{p.text}</p></li>)}</ul>

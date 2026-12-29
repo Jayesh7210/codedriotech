@@ -1,13 +1,17 @@
 import { Arrow, Btn } from '../components/Layout'
-import { Backdrop } from '../components/Backdrop'
-import { Brief, Conversation, Journey, Network, ServiceExplorer, Turntable } from '../components/Interactive'
+import { Backdrop, Floats } from '../components/Backdrop'
+import { Brief, ServiceExplorer } from '../components/Interactive'
+import { Journey } from '../components/Journey'
 import { Lighthouse } from '../components/Lighthouse'
+import { Network } from '../components/Network'
+import { Problems } from '../components/Problems'
+import { Sketch } from '../components/Sketch'
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <Backdrop set="hero" />
+        <Floats />
         <div className="wrap hero__in">
           <div className="hero__text">
             <h1>Your <em>Creativity,</em> <br />Our <em>Technology</em></h1>
@@ -20,23 +24,23 @@ export default function Home() {
               <Btn href="/services" tone="line">See our services</Btn>
             </div>
           </div>
-          <Turntable />
+          <Sketch />
         </div>
       </section>
 
       <section className="band" aria-labelledby="svc-h">
-        <Backdrop set="a" flip />
+        <Backdrop shape="rise" flip />
         <div className="wrap">
-          <h2 id="svc-h" className="sr">What we do</h2>
+          <h2 id="svc-h">What we do</h2>
           <ServiceExplorer />
         </div>
       </section>
 
       <section className="band band--soft curve" aria-labelledby="sit-h">
-        <Backdrop set="b" />
+        <Backdrop shape="dip" />
         <div className="wrap">
           <h2 id="sit-h">What is slowing you down?</h2>
-          <Conversation />
+          <Problems />
         </div>
       </section>
 
@@ -52,11 +56,10 @@ export default function Home() {
       </section>
 
       <section className="band curve" aria-labelledby="how-h">
-        <Backdrop set="c" flip />
+        <Backdrop shape="rise" />
         <div className="wrap">
           <h2 id="how-h">From first call to daily use</h2>
           <Journey />
-          <p className="more"><a className="link" href="/process">See how we work in detail</a></p>
         </div>
       </section>
 

@@ -19,7 +19,7 @@ export function Btn({ href, tone = 'primary', children, ...rest }) {
 export function PageHead({ title, lede, parent, picture, children }) {
   return (
     <header className={picture ? 'pagehead pagehead--pic' : 'pagehead'}>
-      <Backdrop set={picture ? 'hero' : 'page'} />
+      <Backdrop />
       <div className="wrap pagehead__in">
         <div>
           {parent && <p className="pagehead__up"><a className="link" href={parent.path}>{parent.label}</a></p>}
@@ -65,14 +65,9 @@ export function Header({ path }) {
     return () => seen.disconnect()
   }, [path])
 
-  const shine = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  }
-
   return (
     <header className={dark ? 'hdr hdr--dark' : 'hdr'}>
-      <div className="hdr__in" onPointerMove={shine}>
+      <div className="hdr__in">
         <Brand />
         <button ref={btn} className="hdr__toggle" aria-expanded={open} aria-controls="nav" onClick={() => setOpenOn(open ? null : path)}>
           {open ? 'Close' : 'Menu'}

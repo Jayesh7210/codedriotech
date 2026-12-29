@@ -47,7 +47,7 @@ export default function Contact() {
     <>
       <PageHead title="Contact us" lede="Tell us what you need, what you use today and when you need it. A few sentences are enough to start." />
       <section className="band band--first">
-        <Backdrop set="d" flip />
+        <Backdrop shape="crest" flip />
         <div className="wrap contact">
           <form className="form" onSubmit={submit} aria-labelledby="form-h">
             <h2 id="form-h">Describe your project</h2>

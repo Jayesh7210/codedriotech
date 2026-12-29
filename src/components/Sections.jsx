@@ -21,7 +21,7 @@ export function ServiceGrid({ level: H = 'h2', items = services, small }) {
 export function Faq() {
   return (
     <section className="band" aria-labelledby="faq-h">
-      <Backdrop set="d" />
+      <Backdrop shape="crest" />
       <div className="wrap narrow">
         <h2 id="faq-h">Common questions</h2>
         <div className="faq">

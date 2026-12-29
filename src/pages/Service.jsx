@@ -1,7 +1,7 @@
 import { pictureOf, services } from '../data/site'
 import { Arrow, Btn, PageHead } from '../components/Layout'
 import { Backdrop } from '../components/Backdrop'
-import { Brief, Tilt } from '../components/Interactive'
+import { Brief } from '../components/Interactive'
 import { ServiceGrid } from '../components/Sections'
 
 export default function Service({ service: s }) {
@@ -13,19 +13,19 @@ export default function Service({ service: s }) {
         title={s.name}
         lede={s.lede}
         parent={{ path: '/services', label: 'All services' }}
-        picture={<Tilt className="pagehead__pic"><img src={pictureOf(s)} alt="" width="860" height="780" fetchPriority="high" /></Tilt>}
+        picture={<div className="pagehead__pic"><img src={pictureOf(s)} alt="" width="860" height="780" fetchPriority="high" /></div>}
       >
         <div className="btns"><Btn href={`/contact?service=${s.slug}`}>Discuss your project <Arrow /></Btn></div>
       </PageHead>
       <section className="band" aria-labelledby="when-h">
-        <Backdrop set="a" flip />
+        <Backdrop shape="rise" flip />
         <div className="wrap">
           <h2 id="when-h">When it helps</h2>
           <ul className="when">{s.when.map((w) => <li key={w}>{w}</li>)}</ul>
         </div>
       </section>
       <section className="band band--soft curve" aria-labelledby="get-h">
-        <Backdrop set="b" />
+        <Backdrop shape="dip" />
         <div className="wrap split">
           <h2 id="get-h">What we deliver</h2>
           <ul className="ticks">{s.deliver.map((d) => <li key={d}>{d}</li>)}</ul>
