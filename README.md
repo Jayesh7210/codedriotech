@@ -1,12 +1,11 @@
-# codedriotech.com
+# codedrio.co.in
 
-Website for CodeDrio Technologies. The design idea: the site is cut by the bar from the CodeDrio mark
-(`c / D`): plain words on one side, the system that runs them on the other. See `DESIGN.md`.
+Website for CodeDrio Technologies, a software development company. See `DESIGN.md` for the visual rules.
 
 ## Stack
 
-React 19 + Vite, GSAP + Lenis for motion, plain CSS with tokens. A small history router in `src/App.jsx`;
-`npm run build` prerenders every route to static HTML (titles, meta, OG, JSON-LD, sitemap, robots, 404).
+React 19 + Vite and plain CSS. A small history router in `src/App.jsx`; every route is declared once in
+`src/routes.js`. `npm run build` prerenders each route to static HTML (title, meta, OG, JSON-LD, sitemap, robots, 404).
 
 ## Commands
 
@@ -19,5 +18,11 @@ npm run lint
 
 ## Editing content
 
-Every visible string lives in `src/data/site.js`. Items marked `placeholder: true` are assumptions to confirm
-(domain, inbox, location, reply time). Deploy `dist/` to any static host (Vercel, Netlify, Cloudflare Pages).
+Services, process, questions, email address and products live in `src/data/site.js`.
+
+- **Add a product:** add an entry to `products`. The Products page, menu link and sitemap entry appear at the next
+  build. While the list is empty, none of them exist.
+- **Add a service:** add an entry to `services`. Its page, links and contact form option are created from it. It also needs a
+  picture at `public/img/services/<slug>.webp`.
+
+`dist/` is deployed to Cloudflare with the settings in `wrangler.jsonc`.

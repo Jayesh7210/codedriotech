@@ -1,169 +1,266 @@
-// Every visible string lives here.
-// Assumptions (owner must confirm, all marked `placeholder: true` where they appear):
-// - production domain is codedriotech.com and the inbox is contact@codedriotech.com
-// - the company is based in India and works remotely with clients elsewhere
-// - first reply within one working day (the old site promised 24 hours)
-// - the stacks listed per service are the ones the team actually ships with
-// - public launch date 7 Dec 2026 (taken from the old site's countdown)
+// Every visible string that is likely to change lives here.
+// Owner should confirm: location, reply time, and the service and technology lists.
 
 export const site = {
   name: 'CodeDrio Technologies',
-  short: 'codedrio',
-  url: 'https://codedrio.co.in', // placeholder: true
-  email: 'codedriotech@gmail.com', // placeholder: true
-  location: 'Based in India, working with teams in any time zone.', // placeholder: true
-  launch: '2026-12-07T00:00:00+05:30',
-  launchLabel: '07.12.2026',
-  launchLong: '7 December 2026',
+  url: 'https://codedrio.co.in',
+  email: 'codedriotech@gmail.com',
+  location: 'Based in India, working with clients in any time zone.',
+  replyTime: 'We reply within one working day.',
   description:
-    'CodeDrio Technologies builds AI agents, cloud infrastructure, backends and apps, and keeps them running. Opening 7 December 2026, taking early projects now.',
-};
-
-export const nav = [
-  { path: '/services', label: 'Services' },
-  { path: '/about', label: 'About' },
-  { path: '/contact', label: 'Contact' },
-];
-
-export const pages = {
-  '/': {
-    title: 'CodeDrio Technologies | AI systems and the software around them',
-    description: site.description,
-  },
-  '/services': {
-    title: 'Services | CodeDrio Technologies',
-    description:
-      'Six things we build: AI agents and LLM products, cloud and DevOps, backends and APIs, web and mobile apps, data platforms and security engineering.',
-  },
-  '/about': {
-    title: 'About | CodeDrio Technologies',
-    description:
-      'How CodeDrio works: scope, prototype, build, run. A software and AI engineering company opening to the public on 7 December 2026.',
-  },
-  '/contact': {
-    title: 'Contact | CodeDrio Technologies',
-    description:
-      'Start a project with CodeDrio Technologies. Tell us what you are building and we reply within one working day with next steps.',
-  },
-  '/404': {
-    title: 'Path not found | CodeDrio Technologies',
-    description: 'This path does not resolve. Head back to the CodeDrio Technologies home page.',
-  },
-};
-
-export const hero = {
-  intro:
-    'CodeDrio Technologies is a software and AI engineering company. ',
-};
-
-export const statement =
-  'Most software works in the demo. We build for the part after it: the evals, the infrastructure and the on-call nights that decide whether it keeps working.';
+    'CodeDrio Technologies is a software development company. We design, build and support custom software, web apps, mobile apps, AI tools and cloud systems.',
+}
 
 export const services = [
   {
-    slug: 'AI_Agents',
-    name: 'AI agents and LLM products',
-    short: 'Agents, retrieval, evals',
-    summary:
-      'Assistants and agents that read your data and act through your tools, with evaluation suites that tell you the day they get worse.',
-    deliver: [
-      'Retrieval over your documents and databases',
-      'Tool calling into your own systems, with permissions',
-      'An eval harness and regression tests per release',
-      'Cost and latency budgets per request',
+    slug: 'custom-software',
+    name: 'Custom software development',
+    short: 'Business systems built around the way your team already works.',
+    lede: 'When off-the-shelf tools almost fit but never quite do, we build the system that does: one place for your data, your rules and your people.',
+    when: [
+      'Important work lives in spreadsheets and chat messages',
+      'Staff type the same data into two or three systems',
+      'An old system still runs the business and nobody wants to touch it',
     ],
-    stack: ['Python', 'TypeScript', 'PyTorch', 'pgvector'],
+    deliver: [
+      'ERP, CRM, inventory, booking and billing systems',
+      'Admin panels with roles and permissions',
+      'Approval workflows, reports and exports',
+      'Careful migration of your existing data',
+      'Documentation and training for your team',
+    ],
+    stack: ['Node.js', 'Python', 'Go', 'PostgreSQL', 'React'],
   },
   {
-    slug: 'Cloud',
+    slug: 'web-development',
+    name: 'Web development',
+    short: 'Websites, portals and web apps that load fast and are easy to update.',
+    lede: 'From a company website to a full customer portal, we build for the web with speed, search visibility and accessibility planned from the start.',
+    when: [
+      'Your website no longer represents the company you have become',
+      'Customers phone to ask for things they could do online',
+      'You have an idea for an online product and need a first version',
+    ],
+    deliver: [
+      'Company websites and landing pages',
+      'Customer, partner and staff portals',
+      'Online stores with payment and delivery integration',
+      'SaaS products, from first version to scale',
+      'Search engine basics, analytics and accessibility checks',
+    ],
+    stack: ['React', 'Next.js', 'TypeScript', 'Node.js'],
+  },
+  {
+    slug: 'mobile-apps',
+    name: 'Mobile app development',
+    short: 'Android and iOS apps from one codebase, tested on real phones.',
+    lede: 'One codebase, two platforms. We build apps that stay quick on everyday phones and keep working when the connection does not.',
+    when: [
+      'Your team works in the field, away from a desk',
+      'Customers come back often enough to want an app',
+      'You maintain separate Android and iOS apps and pay for both',
+    ],
+    deliver: [
+      'Android and iOS apps in React Native',
+      'Offline use with background sync',
+      'Push notifications, maps, camera and payments',
+      'Google Play and App Store submission',
+      'Crash reporting and update releases',
+    ],
+    stack: ['React Native', 'TypeScript', 'Firebase', 'SQLite'],
+  },
+  {
+    slug: 'ai-automation',
+    name: 'AI and automation',
+    short: 'Assistants and automations that take repetitive work off your team.',
+    lede: 'We connect AI to your documents, data and tools, then test it like any other software so you know how often it is right before customers do.',
+    when: [
+      'Your team answers the same questions every day',
+      'People read documents only to copy a few fields out of them',
+      'You tried an AI tool, but it does not know your business',
+    ],
+    deliver: [
+      'Chat assistants that answer from your own documents',
+      'Data extraction from invoices, forms and email',
+      'AI agents that act in your systems, within set permissions',
+      'Workflow automation between the tools you already use',
+      'Accuracy tests and cost limits',
+    ],
+    stack: ['Python', 'TypeScript', 'LLM APIs', 'pgvector'],
+  },
+  {
+    slug: 'cloud-devops',
     name: 'Cloud and DevOps',
-    short: 'Infrastructure as code',
-    summary:
-      'Infrastructure written as code, shipped by pipeline and observable from the first deploy, on AWS, Google Cloud or Azure.',
-    deliver: [
-      'Terraform modules your team can read',
-      'Kubernetes or serverless, whichever fits the load',
-      'CI/CD with preview environments',
-      'Dashboards, alerts and runbooks',
+    short: 'Hosting, releases and monitoring you do not have to worry about.',
+    lede: 'We set up cloud infrastructure that is written down as code, released by pipeline and watched by alerts, on AWS, Google Cloud or Azure.',
+    when: [
+      'Releases are manual, risky and done late at night',
+      'The cloud bill grows and nobody can explain why',
+      'You find out about downtime from your customers',
     ],
-    stack: ['Terraform', 'Kubernetes', 'Docker', 'GitHub Actions'],
+    deliver: [
+      'Cloud setup and migration',
+      'Automated build, test and release pipelines',
+      'Backups with tested restores',
+      'Monitoring, alerts and clear runbooks',
+      'Cost reviews and right-sizing',
+    ],
+    stack: ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Terraform'],
   },
   {
-    slug: 'Backend',
-    name: 'Backends and APIs',
-    short: 'Services that stay fast',
-    summary:
-      'Services that stay fast as traffic grows: clear APIs, queues where they help, and the tests that let you change them safely.',
-    deliver: [
-      'API design, versioning and docs',
-      'Event-driven pipelines where batch is too slow',
-      'Load tests before launch, not after',
-      'Migrations off a monolith, one route at a time',
+    slug: 'ui-ux-design',
+    name: 'UI and UX design',
+    short: 'Screens people understand the first time they use them.',
+    lede: 'We design with the people who will use the software, and test a clickable prototype before anyone writes production code.',
+    when: [
+      'New staff need weeks of training to use your system',
+      'Visitors sign up and then stop at the same step',
+      'You need to show investors or managers something real',
     ],
-    stack: ['Go', 'Rust', 'Node.js', 'gRPC', 'Kafka'],
+    deliver: [
+      'User interviews and task flows',
+      'Wireframes and clickable prototypes',
+      'Interface design for web and mobile',
+      'A reusable component library',
+      'Handover that developers can build from',
+    ],
+    stack: ['Figma', 'Design systems', 'WCAG 2.2'],
   },
   {
-    slug: 'Apps',
-    name: 'Web and mobile apps',
-    short: 'Product interfaces',
-    summary:
-      'Product interfaces built with your designers, tested on real phones, and fast on the slow connections your users actually have.',
-    deliver: [
-      'Web apps in React and Next.js',
-      'iOS and Android from one React Native codebase',
-      'Accessibility checked against WCAG 2.2 AA',
-      'Performance budgets in CI',
+    slug: 'integrations-data',
+    name: 'Integrations and data',
+    short: 'Your tools connected, and reports built from one set of numbers.',
+    lede: 'We connect the systems you already pay for and bring their data together, so every team works from the same figures.',
+    when: [
+      'Two departments report two different totals',
+      'Someone exports and re-imports files every week',
+      'Your software has no connection to payments or accounting',
     ],
-    stack: ['React', 'Next.js', 'React Native', 'TypeScript'],
+    deliver: [
+      'API design and development',
+      'Payment, accounting, messaging and shipping integrations',
+      'Data pipelines and a central database for reporting',
+      'Dashboards for daily decisions',
+      'Checks that flag missing or wrong data',
+    ],
+    stack: ['REST', 'GraphQL', 'Kafka', 'PostgreSQL', 'ClickHouse'],
   },
   {
-    slug: 'Data_Solutions',
-    name: 'Data platforms',
-    short: 'Numbers people trust',
-    summary:
-      'Pipelines and warehouses that turn product events into numbers your team trusts enough to make decisions with.',
-    deliver: [
-      'Event tracking with a written schema',
-      'Streaming and batch pipelines',
-      'A warehouse modelled for the questions you ask',
-      'Data quality checks that page someone',
+    slug: 'support-security',
+    name: 'Support and security',
+    short: 'Maintenance, fixes and security work for software already in use.',
+    lede: 'Software needs care after launch. We look after systems we built, and can take over ones we did not.',
+    when: [
+      'The original developer is no longer available',
+      'Updates have been put off because something might break',
+      'A customer or auditor is asking security questions',
     ],
-    stack: ['Kafka', 'ClickHouse', 'PostgreSQL', 'Redis'],
-  },
-  {
-    slug: 'Security',
-    name: 'Security engineering',
-    short: 'Designed in, not bolted on',
-    summary:
-      'Threat models, least-privilege access and audit trails designed in early, so a compliance review is paperwork instead of a rewrite.',
     deliver: [
-      'Threat modelling for new features',
-      'SSO, OIDC and role-based access',
-      'Secrets management and mTLS between services',
-      'Fixes for findings from your pen test',
+      'Code and security review with a written report',
+      'Bug fixes, updates and small improvements',
+      'Performance tuning',
+      'Access control, single sign-on and audit logs',
+      'Fixes for penetration test findings',
     ],
-    stack: ['OIDC', 'mTLS', 'Vault', 'OWASP ASVS'],
+    stack: ['OWASP ASVS', 'OIDC', 'Sentry', 'Grafana'],
   },
-];
+]
+
+// Each service has a rendered picture named after its slug.
+export const pictureOf = (service) => `/img/services/${service.slug}.webp`
+
+// Your own products. While this list is empty the Products page is not built, not linked and
+// not in the sitemap. Add one entry and all three switch on at the next build:
+// {
+//   name: 'Product name',
+//   tagline: 'One line: what it does and for whom.',
+//   text: 'Two or three sentences.',
+//   features: ['First feature', 'Second feature', 'Third feature'],
+//   url: 'https://…',               // optional: product website
+//   image: '/img/product.webp',     // optional: 1200 x 800 screenshot in public/img
+// }
+export const products = []
 
 export const process = [
-  { name: 'Scope', text: 'We read your code, talk to the people who will use the thing, and write down what done means. You get a plan and an estimate.' },
-  { name: 'Prototype', text: 'The riskiest part first, working end to end, inside your environment rather than a sandbox.' },
-  { name: 'Build', text: 'Short cycles and a demo every week. The code lives in your repository from the first commit.' },
-  { name: 'Run', text: 'Monitoring, on-call cover and a handover your own team can pick up without us.' },
-];
+  {
+    name: 'Understand',
+    text: 'We start with a 30 minute call, then talk to the people who will use the software and look at what you use today.',
+    get: 'A written plan and estimate, yours to keep either way',
+  },
+  {
+    name: 'Design',
+    text: 'We turn the plan into screens you can click through, and change them while changes are still cheap.',
+    get: 'A clickable prototype you have approved',
+  },
+  {
+    name: 'Build',
+    text: 'We work in short cycles and show you working software every week. The code lives in your repository from the first commit.',
+    get: 'A demo every week and access to all the code',
+  },
+  {
+    name: 'Launch',
+    text: 'We test, move your data, train your team and release in steps, with a way back if something is not right.',
+    get: 'Live software and a trained team',
+  },
+  {
+    name: 'Support',
+    text: 'We monitor the system, fix problems and keep improving it, or hand it over so your own team can.',
+    get: 'Monitoring, updates and a clear handover',
+  },
+]
+
+export const situations = [
+  { problem: 'We run everything on spreadsheets.', answer: 'We would move it into one system with logins, roles, history and reports. Your existing data comes with you.', slug: 'custom-software' },
+  { problem: 'Customers keep calling to ask where their order is.', answer: 'Give them a portal or app where they can see it themselves. Your team gets its phone time back.', slug: 'web-development' },
+  { problem: 'Our team loses hours to copying data.', answer: 'That is a good job for automation: it reads the data, checks it and files it, and asks a person when it is unsure.', slug: 'ai-automation' },
+  { problem: 'Our old software is slow and the developer has left.', answer: 'We start with a review, get it stable, then plan how to modernise it step by step while you keep working.', slug: 'support-security' },
+]
+
+// The project sentence at the end of each page. `text` completes the sentence.
+export const stages = [
+  { id: 'idea', text: 'only an idea so far' },
+  { id: 'manual', text: 'spreadsheets and manual work' },
+  { id: 'design', text: 'a design or a written spec' },
+  { id: 'live', text: 'software that needs improving' },
+]
+export const timings = [
+  { id: 'now', text: 'as soon as possible' },
+  { id: 'quarter', text: 'in the next three months' },
+  { id: 'later', text: 'later, we are still exploring' },
+]
+
+// Every screen and tool that shares one system, clockwise from the top.
+export const connected = [
+  { name: 'Website', event: 'A customer places an order on the website.' },
+  { name: 'Mobile app', event: 'A driver marks a delivery done in the app.' },
+  { name: 'Payments', event: 'A payment comes in.' },
+  { name: 'Accounting', event: 'An invoice is approved in accounting.' },
+  { name: 'Messages', event: 'A customer replies to a message.' },
+  { name: 'Reports', event: 'A manager opens the sales report.' },
+  { name: 'Admin panel', event: 'Your team changes a price in the admin panel.' },
+]
+
+// Named beside the lighthouse on the home page. Each one also appears in a service's stack above.
+export const technologies = ['React', 'Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Python', 'React Native', 'AWS', 'Docker', 'GraphQL']
 
 export const principles = [
-  { name: 'Your repository, from day one.', text: 'Nothing is held back until the final invoice. You can read every commit as it lands.' },
-  { name: 'Measured, not guessed.', text: 'Model quality, latency and cost get numbers and tests, the same as any other code.' },
-  { name: 'Boring where it counts.', text: 'Proven databases and plain infrastructure under the new parts, so the new parts are the only risk.' },
-];
+  { name: 'Your code, from day one', text: 'Work happens in your repository. You can read every change as it is made.' },
+  { name: 'Plain language', text: 'You get straight answers about time, cost and risk, without the jargon.' },
+  { name: 'Working software every week', text: 'Progress is something you can click on, not a percentage in a report.' },
+  { name: 'Proven technology', text: 'We choose tools that are well supported and easy to hire for, so you are never locked in to us.' },
+]
 
-export const contact = {
-  interests: ['AI agents or LLM product', 'Cloud and DevOps', 'Backend and APIs', 'Web or mobile app', 'Data platform', 'Security', 'Something else'],
-  next: [
-    'We reply within one working day.', // placeholder: true
-    'A 30 minute call to understand the problem.',
-    'A written plan and estimate, yours to keep either way.',
-  ],
-};
+export const faqs = [
+  { q: 'How much does a project cost?', a: 'It depends on the scope. After the first call we write a plan with an estimate, so you know the cost before any development starts.' },
+  { q: 'How long does it take?', a: 'That depends on size, and the plan includes a timeline. We usually suggest releasing a small, useful first version early and building on it.' },
+  { q: 'Can you take over software someone else built?', a: 'Yes. We begin with a review of the code, hosting and security, then tell you what to keep, fix or replace.' },
+  { q: 'Who owns the code?', a: 'The code is kept in your repository from the first commit, so you always have it.' },
+  { q: 'Do you support software after launch?', a: 'Yes. We can monitor and maintain it, or hand it over to your own team with documentation.' },
+]
+
+export const nav = [
+  { path: '/services', label: 'Services' },
+  ...(products.length ? [{ path: '/products', label: 'Products' }] : []),
+  { path: '/process', label: 'How we work' },
+  { path: '/about', label: 'About' },
+]
