@@ -34,7 +34,7 @@
 
 ## Type and layout
 
-Archivo variable for everything, self-hosted. `--bend` sets how deep the curves between sections are. Breakpoints at 1023, 767 and 560px.
+Archivo variable for everything, self-hosted, except the company name in the header, which is set in Protos. `--bend` sets how deep the curves between sections are. Breakpoints at 1023, 767 and 560px.
 
 ## Content rules
 

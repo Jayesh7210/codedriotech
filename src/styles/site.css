@@ -5,6 +5,8 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
+/* The company name in the header only. One weight, capitals only. */
+@font-face { font-family: 'Protos'; src: url('/fonts/protos.woff') format('woff'); font-weight: 400; font-display: swap; }
 /* Metric-matched fallback: keeps line boxes stable while Archivo loads */
 @font-face {
   font-family: 'Archivo fallback';
@@ -160,6 +162,8 @@ p { text-wrap: pretty; }
 .brand { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.25rem; font-weight: 720; letter-spacing: -0.025em; white-space: nowrap; }
 .brand img { width: 2.75rem; }
 .brand__sub { font-weight: 450; }
+.hdr .brand, .hdr .brand__sub { font-family: 'Protos', 'Archivo', sans-serif; font-weight: 400; }
+.hdr .brand { font-size: 1.125rem; letter-spacing: 0.01em; word-spacing: 0.15em; }
 .hdr__nav, .hdr__nav ul { display: flex; align-items: center; gap: 2.1rem; }
 .hdr__nav li a { position: relative; display: block; padding-block: 0.6rem; font-weight: 560; font-size: 1rem; }
 .hdr__nav li a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 0.4rem; height: 0.4rem; margin-left: -0.2rem; border-radius: 50%; background: var(--orange); scale: 0; }
@@ -460,6 +464,11 @@ p { text-wrap: pretty; }
   .float { width: calc(var(--w) * 0.55); top: calc(var(--hdr) + 1.5rem) !important; }
   .float--inner { display: none; }
   .float--end { top: calc(100% - 2.5rem) !important; }
+}
+@media (min-width: 768px) and (max-width: 919px) {
+  .hdr .brand { font-size: 0.9rem; }
+  .hdr__nav, .hdr__nav ul { gap: 1.2rem; }
+  .hdr__nav li a { white-space: nowrap; }
 }
 @media (max-width: 767px) {
   .hdr__toggle { display: block; }
